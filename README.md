@@ -52,10 +52,25 @@ Citadel: Routes to sec-sast agent (reasoning_deep tier, Claude Opus)
 
 ---
 
+## How this relates to Citadel SIAS
+
+This repository and Citadel's managed agent catalog are **two different things** with two different numbers:
+
+| | Citadel SaaS Factory (this repo) | SIAS (managed service) |
+|---|---|---|
+| What it is | Open-source agentic SaaS framework you clone and run yourself | Citadel Cloud Management's managed catalog of governed enterprise AI agents |
+| Agent count | 265 agents across 15 business domains | 506 catalogued agents across 8 domains |
+| License / access | MIT, see [LICENSE](LICENSE) | Delivered as a managed service |
+| Where to learn more | This README and [`.claude/agents/_registry.yaml`](.claude/agents/_registry.yaml) | [citadelcloudmanagement.com/ai-agents](https://www.citadelcloudmanagement.com/ai-agents) |
+
+The 265 figure on this page always refers to this framework; it is not a count of SIAS agents.
+
+---
+
 ## Quick Start
 
 ```bash
-git clone https://github.com/Citadel-Cloud-Management/citadel-saas-factory.git
+git clone https://github.com/kogunlowo123/citadel-saas-factory.git
 cd citadel-saas-factory
 cp .env.example .env          # Add your ANTHROPIC_API_KEY
 docker compose up -d           # Postgres, Redis, Keycloak, MinIO, RabbitMQ
@@ -442,7 +457,7 @@ Copyright (c) Citadel Cloud Management
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:5b8dff&height=120&section=footer" width="100%"/>
 
-**[citadelcloudmanagement.com](https://citadelcloudmanagement.com)**
+**[citadelcloudmanagement.com](https://www.citadelcloudmanagement.com)**
 
 <sub>Built with Claude Code. Powered by 265 autonomous agents. $0/month software cost.</sub>
 

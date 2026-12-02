@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/kogunlowo123/citadel-saas-factory/blob/main/SECURITY.md
+    about: Please do not open a public issue for vulnerabilities. Follow the private reporting steps in SECURITY.md.
+  - name: Managed agents (SIAS) and services
+    url: https://www.citadelcloudmanagement.com/ai-agents
+    about: Questions about Citadel's managed 506-agent SIAS catalog, which is separate from this open-source framework.
