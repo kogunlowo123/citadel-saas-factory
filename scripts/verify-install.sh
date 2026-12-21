@@ -79,12 +79,12 @@ check "Embeddings config exists" \
   "Missing models/embeddings.yaml"
 
 check "Provider configs exist" \
-  "ls agents/providers/*.yaml 2>/dev/null | grep -q ." \
-  "Missing agents/providers/ — run parallel-bootstrap.sh"
+  "ls .claude/agents/providers/*.yaml 2>/dev/null | grep -q ." \
+  "Missing .claude/agents/providers/ — run parallel-bootstrap.sh"
 
 check "Model router config exists" \
-  "test -f agents/router/config.yaml" \
-  "Missing agents/router/config.yaml"
+  "test -f .claude/agents/router/config.yaml" \
+  "Missing .claude/agents/router/config.yaml"
 
 check "Ollama installed" \
   "command -v ollama" \
@@ -151,12 +151,12 @@ check "Evals config" \
   "Missing evals/promptfoo.yaml"
 
 check "Subagents catalog" \
-  "test -f subagents/catalog.yaml" \
-  "Missing subagents/catalog.yaml"
+  "test -f .claude/agents/subagents.yaml" \
+  "Missing .claude/agents/subagents.yaml"
 
 check "Tools catalog" \
-  "test -f tools/catalog.yaml" \
-  "Missing tools/catalog.yaml"
+  "test -f .claude/agents/tools.yaml" \
+  "Missing .claude/agents/tools.yaml"
 
 check "Justfile" \
   "test -f Justfile" \
