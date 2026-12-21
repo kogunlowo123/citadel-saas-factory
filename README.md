@@ -17,7 +17,7 @@
 <!-- TECH BADGES -->
 <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
 <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
-<img src="https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js"/>
+<img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js"/>
 <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
 <img src="https://img.shields.io/badge/Redis-7-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis"/>
 <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
@@ -168,7 +168,7 @@ Each agent definition lives in `.claude/agents/<domain>/<agent-id>.md` with:
                     |                   |
               +-----v------+    +------v-------+
               |  FRONTEND  |    | AUTH GATEWAY  |
-              | Next.js 14 |    | Keycloak 24   |
+              | Next.js 16 |    | Keycloak 24   |
               +-----+------+    +------+-------+
                     |                  |
               +-----v------------------v-------+
@@ -200,7 +200,7 @@ Each agent definition lives in `.claude/agents/<domain>/<agent-id>.md` with:
 |-------|-----------|-----|
 | Backend | **FastAPI** (Python 3.12) | Async-first, Pydantic validation, OpenAPI |
 | Agent Runtime | **backbone/** (LiteLLM + structlog) | Multi-model routing, budget control, RAG |
-| Frontend | **Next.js 14** (TypeScript) | SSR/SSG, React Server Components |
+| Frontend | **Next.js 16** (TypeScript) | SSR/SSG, React Server Components |
 | Database | **PostgreSQL 16** + pgvector | HNSW vector search, JSONB, RLS |
 | Cache | **Redis 7** | Session, rate limiting, pub/sub |
 | Auth | **Keycloak 24** | OAuth2, RBAC, MFA, SSO |
