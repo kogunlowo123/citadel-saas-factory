@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
-from fastapi import APIRouter, HTTPException
-
 import structlog
+from fastapi import APIRouter, HTTPException
+from pydantic import BaseModel, Field
 
 logger = structlog.get_logger("routes.agents")
 

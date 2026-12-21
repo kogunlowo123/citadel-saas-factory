@@ -1,1 +1,3 @@
-from . import products, orders, courses, webhooks
+from . import courses, orders, products, webhooks
+
+__all__ = ["courses", "orders", "products", "webhooks"]

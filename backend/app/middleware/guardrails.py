@@ -14,10 +14,10 @@ without passing through this validation layer.
 
 from __future__ import annotations
 
-import logging
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from enum import Enum
-from typing import Any, Callable, Optional
+from enum import StrEnum
+from typing import Any
 
 import structlog
 
@@ -28,10 +28,10 @@ HALLUCINATION_THRESHOLD = 0.85
 MAX_RETRIES = 3
 
 
-class ValidationStatus(str, Enum):
+class ValidationStatus(StrEnum):
     """Result of a guardrails validation check."""
 
-    PASS = "pass"
+    PASS = "pass"  # noqa: S105 - a validation verdict, not a credential
     FAIL = "fail"
     RETRY = "retry"
     REJECT = "reject"
@@ -106,15 +106,17 @@ class GuardrailsValidator:
         if self.enable_toxicity:
             validators.append(ToxicLanguage(threshold=0.5, on_fail="reask"))
         if self.enable_pii:
-            validators.append(DetectPII(pii_entities=["EMAIL", "PHONE_NUMBER", "SSN"], on_fail="fix"))
+            validators.append(
+                DetectPII(pii_entities=["EMAIL", "PHONE_NUMBER", "SSN"], on_fail="fix")
+            )
 
         return Guard().use_many(*validators)
 
     async def validate(
         self,
         llm_output: str,
-        source_context: Optional[str] = None,
-        schema: Optional[dict[str, Any]] = None,
+        source_context: str | None = None,
+        schema: dict[str, Any] | None = None,
     ) -> ValidationResult:
         """Validate LLM output against all configured guardrails.
 
@@ -177,8 +179,8 @@ class GuardrailsValidator:
 async def guard_llm_call(
     llm_fn: Callable[..., str],
     *args: Any,
-    source_context: Optional[str] = None,
-    schema: Optional[dict[str, Any]] = None,
+    source_context: str | None = None,
+    schema: dict[str, Any] | None = None,
     max_retries: int = MAX_RETRIES,
     **kwargs: Any,
 ) -> str:

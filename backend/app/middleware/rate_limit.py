@@ -84,7 +84,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                     detail="Rate limiting service unavailable",
-                )
+                ) from exc
 
         response = await call_next(request)
         response.headers["X-RateLimit-Limit"] = str(RATE_LIMIT)

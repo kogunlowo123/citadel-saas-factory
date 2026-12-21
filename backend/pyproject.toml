@@ -15,7 +15,7 @@ license = {text = "MIT"}
 dependencies = [
     "fastapi>=0.115.0",
     "uvicorn[standard]>=0.32.0",
-    "sqlalchemy>=2.0.36",
+    "sqlalchemy[asyncio]>=2.0.36",
     "alembic>=1.14.0",
     "asyncpg>=0.30.0",
     "pydantic[email]>=2.10.0",
@@ -41,6 +41,7 @@ dev = [
     "ruff>=0.8.0",
     "httpx>=0.28.0",
     "factory-boy>=3.3.0",
+    "aiosqlite>=0.20.0",
 ]
 
 [tool.ruff]
@@ -50,12 +51,25 @@ line-length = 100
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W", "UP", "S", "B", "A", "C4", "SIM"]
 
+[tool.ruff.lint.per-file-ignores]
+# pytest is written with bare asserts, and the suite signs requests with
+# throwaway values. Neither rule is relaxed for application code.
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency markers are evaluated once by design and are immutable;
+# this is the configuration ruff documents for FastAPI projects (B008).
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header", "fastapi.Security"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 
 [tool.coverage.run]
 source = ["app"]
+# SQLAlchemy's asyncio layer runs on greenlets; without this, lines after an
+# awaited database call are reported as never executed.
+concurrency = ["greenlet", "thread"]
 
 [tool.coverage.report]
 fail_under = 80

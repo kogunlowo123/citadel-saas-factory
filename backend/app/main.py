@@ -1,20 +1,21 @@
 """Citadel SaaS Factory — FastAPI Application."""
 import os
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.database import engine, Base
+from app.api.auth import router as auth_router
+from app.core.database import Base, engine
 from app.middleware.audit import AuditMiddleware
 from app.middleware.metrics import MetricsMiddleware
 from app.middleware.request_id import RequestIDMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
-from app.api.auth import router as auth_router
-from app.routes.products import router as products_router
-from app.routes.orders import router as orders_router
-from app.routes.courses import router as courses_router
-from app.routes.webhooks import router as webhooks_router
 from app.routes.agents import router as agents_router
+from app.routes.courses import router as courses_router
+from app.routes.orders import router as orders_router
+from app.routes.products import router as products_router
+from app.routes.webhooks import router as webhooks_router
 
 
 @asynccontextmanager
