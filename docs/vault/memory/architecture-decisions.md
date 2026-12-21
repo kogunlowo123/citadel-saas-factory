@@ -21,7 +21,7 @@ tags: [memory, architecture]
 - Tools: K3s, Traefik, Linkerd, Keycloak, Vault, Prometheus, Grafana, Loki, Falco, Kyverno, Semgrep, Trivy, ZAP, Flagsmith.
 
 ## ADR-003: 265-Agent Architecture
-- Decision: 265 specialized autonomous agents across 15 business domains.
+- Decision: 265 specialized agent definitions across 15 business domains.
 - Rationale: Each agent has a focused responsibility, enabling parallel execution and domain expertise.
 
 ## ADR-004: GitOps Deployment

@@ -7,7 +7,7 @@ source: .claude/memory/tool-integrations.md
 
 # Tool Integrations
 
-Mirror of `.claude/memory/tool-integrations.md`. Covers 43 MCP servers, 12 model providers, 10+ IDE platforms, guardrails stack, and observability.
+Mirror of `.claude/memory/tool-integrations.md`. Covers 43 MCP servers, 5 model provider configurations (2 in the default routing table), 10+ IDE platforms, guardrails stack, and observability.
 
 ## Linked Notes
 

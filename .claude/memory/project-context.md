@@ -25,7 +25,7 @@
 
 ## Architecture Principles
 - Infrastructure-agnostic: any Linux server with SSH + Docker
-- Multi-model routing: 12 providers, 8 tiers (models/routing.yaml)
+- Multi-model routing: 2 providers (Anthropic, Ollama), 5 tiers (models/routing.yaml); provider configs exist for 5
 - Zero software cost: entire toolchain open source
 - Harness > Model: 98.4% infrastructure, 1.6% AI decision logic
 - Deny-first permissions, graduated trust

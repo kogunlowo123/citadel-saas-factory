@@ -1,6 +1,6 @@
 # Citadel SaaS Factory
 
-Universal Full-Stack SaaS Production Framework with 265 Autonomous Business Agents.
+Universal Full-Stack SaaS Production Framework with 265 Business Agent Definitions.
 
 ## Overview
 

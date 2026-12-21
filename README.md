@@ -1,15 +1,15 @@
 <div align="center">
 
 <!-- HERO BANNER -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:5b8dff&height=300&section=header&text=Citadel%20SaaS%20Factory&fontSize=60&fontColor=e6e9f5&animation=fadeIn&fontAlignY=35&desc=265%20Autonomous%20AI%20Agents%20%E2%80%A2%2015%20Domains%20%E2%80%A2%20Zero%20Software%20Cost&descSize=20&descAlignY=55&descColor=8b92ab" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,50:161b22,100:5b8dff&height=300&section=header&text=Citadel%20SaaS%20Factory&fontSize=60&fontColor=e6e9f5&animation=fadeIn&fontAlignY=35&desc=265%20Agent%20Definitions%20%E2%80%A2%2015%20Domains%20%E2%80%A2%20Self-Hostable%20Stack&descSize=20&descAlignY=55&descColor=8b92ab" width="100%"/>
 
 <br/>
 
 <!-- STAT PILLS -->
-<img src="https://img.shields.io/badge/AI_Agents-265-5b8dff?style=for-the-badge&labelColor=0d1117" alt="265 Agents"/>
+<img src="https://img.shields.io/badge/Agent_Definitions-265-5b8dff?style=for-the-badge&labelColor=0d1117" alt="265 agent definitions"/>
 <img src="https://img.shields.io/badge/Domains-15-b5e0ae?style=for-the-badge&labelColor=0d1117" alt="15 Domains"/>
-<img src="https://img.shields.io/badge/Tests-20_Passing-b5e0ae?style=for-the-badge&labelColor=0d1117" alt="20 Tests"/>
-<img src="https://img.shields.io/badge/Software_Cost-$0/mo-f0b866?style=for-the-badge&labelColor=0d1117" alt="$0/month"/>
+<a href="https://github.com/kogunlowo123/citadel-saas-factory/actions/workflows/ci-cd.yml"><img src="https://github.com/kogunlowo123/citadel-saas-factory/actions/workflows/ci-cd.yml/badge.svg" alt="CI/CD Pipeline status"/></a>
+<img src="https://img.shields.io/badge/Toolchain-Open_Source-f0b866?style=for-the-badge&labelColor=0d1117" alt="Open-source toolchain"/>
 <img src="https://img.shields.io/badge/Infrastructure-Any-e06070?style=for-the-badge&labelColor=0d1117" alt="Any Infrastructure"/>
 
 <br/><br/>
@@ -27,9 +27,9 @@
 
 <br/><br/>
 
-**Clone. Set one API key. Run any of 265 agents. Ship to any server.**
+**Clone. Set one API key. Run any of 265 agent definitions. Ship to any server.**
 
-[Quick Start](#-quick-start) | [Agent Fleet](#-the-265-agent-fleet) | [Architecture](#-architecture) | [Runtime Engine](#-runtime-engine) | [Free Toolchain](#-free-toolchain)
+[Quick Start](#quick-start) | [Agent Definitions](#the-265-agent-definitions) | [Architecture](#architecture) | [Runtime Engine](#runtime-engine) | [Free Toolchain](#free-toolchain)
 
 </div>
 
@@ -37,9 +37,15 @@
 
 ## Why This Exists
 
-Most SaaS frameworks give you scaffolding. This one gives you a **full autonomous workforce**.
+Most SaaS frameworks give you scaffolding. This one adds a **catalogue of 265 agent definitions** and a runtime (`backbone/`) that executes them.
 
-265 AI agents across 15 business domains -- from CEO strategy to DevOps canary deploys -- each with its own system prompt, RAG retrieval pipeline, model tier, and guardrails. The entire stack runs on any Linux server with Docker. No AWS. No vendor lock-in. No monthly SaaS bills.
+The definitions cover 15 business domains -- from CEO strategy to DevOps canary deploys -- and each one is a file holding a system prompt, a RAG retrieval prompt, a model tier and a tool list. They are prompts and configuration, not independently running services: an agent does something when you invoke it through the SDK, the CLI or the API, and the result is produced by the model behind its tier.
+
+The infrastructure stack is open source and runs on any Linux server with Docker, with no cloud-vendor dependency. The default model tiers call the Anthropic API, which is billed by usage; a local Ollama tier is included for running without an API bill.
+
+What is tested: 20 tests cover the runtime (model routing, agent SDK, planner, RAG, guardrails path) and 53 cover the FastAPI backend. The 265 definitions are not individually evaluated.
+
+Illustrative flow:
 
 ```
 You:     "Analyze our API for security vulnerabilities"
@@ -55,7 +61,7 @@ Citadel: Routes to sec-sast agent (reasoning_deep tier, Claude Opus)
 ## Quick Start
 
 ```bash
-git clone https://github.com/Citadel-Cloud-Management/citadel-saas-factory.git
+git clone https://github.com/kogunlowo123/citadel-saas-factory.git
 cd citadel-saas-factory
 cp .env.example .env          # Add your ANTHROPIC_API_KEY
 docker compose up -d           # Postgres, Redis, Keycloak, MinIO, RabbitMQ
@@ -80,14 +86,14 @@ python -m backbone.cli agents
 
 ---
 
-## The 265-Agent Fleet
+## The 265 Agent Definitions
 
-Every agent has: a system prompt, RAG retrieval pipeline, model tier routing, and guardrails validation.
+Every definition has: a system prompt, a RAG retrieval prompt, a model tier, and a tool list. The runtime applies guardrails validation to the output.
 
 ```python
-sdk.list_agents(domain="engineering")   # 25 agents
-sdk.list_agents(domain="security")      # 22 agents
-sdk.list_agents(domain="devops")        # 28 agents
+sdk.list_agents(domain="engineering")   # 25 definitions
+sdk.list_agents(domain="security")      # 22 definitions
+sdk.list_agents(domain="devops")        # 28 definitions
 sdk.list_agents()                       # all 265
 ```
 
@@ -209,7 +215,7 @@ Each agent definition lives in `.claude/agents/<domain>/<agent-id>.md` with:
 
 ## Runtime Engine
 
-The `backbone/` package powers the agent fleet with 5 model tiers, agentic RAG, and triple-layer guardrails.
+The `backbone/` package runs the agent definitions with 5 model tiers, agentic RAG, and triple-layer guardrails.
 
 ### Model Routing (5 tiers, automatic fallback)
 
@@ -222,6 +228,8 @@ local_only:       Ollama Llama 3.1  -> Mistral         # Budget fallback
 ```
 
 Daily budget cap ($50 default). Exceeds? Auto-routes to `local_only`. Service continues, quality degrades gracefully.
+
+**Providers.** The routing table above (`models/routing.yaml`, `models/catalog.yaml`) uses two providers: Anthropic and Ollama. Provider configuration files exist for five -- Anthropic, OpenAI, Google, OpenRouter and Ollama (`.claude/agents/providers/`) -- and calls go through LiteLLM, so adding another is a catalogue entry plus a tier mapping. Only the two in the routing table are exercised by the test suite.
 
 ### Agent SDK
 
@@ -237,7 +245,7 @@ result = await sdk.run_agent("sec-sast", prompt="Scan auth module for injection"
 await sdk.spawn_sub_agent("parent-id", "sec-pentest", prompt="Deep scan /api/auth")
 
 # List by domain
-sdk.list_agents(domain="security")  # 22 agents
+sdk.list_agents(domain="security")  # 22 definitions
 ```
 
 ### Agentic RAG Pipeline
@@ -291,9 +299,9 @@ The full agent harness lives in `.claude/`:
 
 | Component | Count | Purpose |
 |-----------|-------|---------|
-| **Agents** | 265 generated + 11 hand-written | Executable definitions with RAG prompts |
-| **Skills** | 10 | Deep reference: code-review, deploy, guardrails, llm-wiki, testing, etc. |
-| **Commands** | 38 (20 YAML + 18 MD) | `/deploy`, `/audit`, `/scaffold`, `/wiki-ingest`, etc. |
+| **Agent definitions** | 265 generated + 11 hand-written | Prompt-and-configuration files with RAG prompts |
+| **Skills** | 24 | Deep reference: code-review, deploy, guardrails, llm-wiki, testing, etc. |
+| **Commands** | 37 (18 YAML + 19 MD) | `/deploy`, `/audit`, `/scaffold`, `/wiki-ingest`, etc. |
 | **Hooks** | 11 scripts + settings.json | pre-commit, post-deploy, on-security-alert, vault-autolink |
 | **Templates** | 20 | FastAPI endpoints, React components, Helm charts, Terraform modules |
 | **Rules** | 21 | Architecture, security, testing, naming, guardrails, obsidian backlinks |
@@ -303,7 +311,7 @@ The full agent harness lives in `.claude/`:
 
 ## Free Toolchain
 
-**Total monthly software cost: $0**
+**Software licence cost of the toolchain below: $0.** Hosting and LLM API usage are billed by whoever provides them.
 
 <table>
 <tr>
@@ -392,7 +400,7 @@ Runs on **any** Linux server with SSH and Docker. No cloud vendor lock-in.
 
 ## LLM Wiki (Karpathy Pattern)
 
-The agent fleet uses Andrej Karpathy's [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) as persistent brain memory:
+The agent runtime uses Andrej Karpathy's [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) as persistent brain memory:
 
 ```
 docs/vault/
@@ -405,7 +413,7 @@ docs/vault/
   SCHEMA.md     # Governance (co-evolved with human)
 ```
 
-Every session adds to the wiki. Every valuable answer is filed back. Knowledge compounds across all 265 agents instead of dying with the chat.
+Every session adds to the wiki. Every valuable answer is filed back. Knowledge is shared across all 265 agent definitions instead of dying with the chat.
 
 ---
 
@@ -444,7 +452,7 @@ Copyright (c) Citadel Cloud Management
 
 **[citadelcloudmanagement.com](https://citadelcloudmanagement.com)**
 
-<sub>Built with Claude Code. Powered by 265 autonomous agents. $0/month software cost.</sub>
+<sub>Built with Claude Code. 265 agent definitions. Open-source, self-hostable toolchain.</sub>
 
 </div>
 

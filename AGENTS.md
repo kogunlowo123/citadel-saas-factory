@@ -4,7 +4,7 @@
 
 ## Project Overview
 
-Citadel SaaS Factory is an infrastructure-agnostic SaaS framework with 265 autonomous business agents across 15 domains. It runs on any Linux server with SSH and Docker. Zero vendor lock-in. Total software cost: $0/month.
+Citadel SaaS Factory is an infrastructure-agnostic SaaS framework with 265 business agent definitions across 15 domains. It runs on any Linux server with SSH and Docker. Zero vendor lock-in. Toolchain licence cost: $0/month (LLM API usage and hosting are billed by their providers).
 
 ## Stack
 

@@ -1,15 +1,17 @@
 # Agent System
 
-Overview of the 265 autonomous business agents powering Citadel SaaS Factory.
+Overview of the 265 business agent definitions shipped with Citadel SaaS Factory.
 
 ## What Are Agents?
 
-Each agent is a specialized autonomous unit responsible for a specific business function. Agents operate independently, communicate through RabbitMQ events, and persist their state in PostgreSQL. Together, they form a complete SaaS operations layer that handles everything from marketing to security compliance.
+Each agent is a definition file -- a system prompt, a RAG retrieval prompt, a model tier and a tool list -- for one business function, from marketing to security compliance. A definition runs when it is invoked through the `backbone` runtime (`AgentSDK.run_agent`, the CLI, or `POST /agent/run`), which resolves its tier, calls the model and validates the output.
 
-## Architecture
+> **Status.** What exists today is the registry, the definition files and on-demand invocation through `backbone/`. The orchestrator sketched below -- scheduled runs, event routing between agents over RabbitMQ, per-agent state in PostgreSQL, and the `CYCLE_INTERVAL` setting -- is the target design and is not implemented in this repository.
+
+## Architecture (target design)
 
 ```
-Agent Registry (agents/_registry.yaml)
+Agent Registry (.claude/agents/_registry.yaml)
        |
        v
 Agent Orchestrator
@@ -30,7 +32,7 @@ By default, `CYCLE_INTERVAL=0` means agents run **on-demand** rather than on a p
 
 - Agents are triggered by events, API calls, or manual invocation
 - No idle CPU consumption from continuous polling
-- Set `CYCLE_INTERVAL=300` (seconds) for autonomous continuous operation
+- Set `CYCLE_INTERVAL=300` (seconds) for continuous operation (planned; no code reads this setting yet)
 - Each agent respects its own interval override if defined in the registry
 
 ## 15 Domains, 265 Agents

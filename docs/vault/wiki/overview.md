@@ -12,7 +12,7 @@ last_synthesized: 2026-04-12
 
 ## What Citadel is
 
-Citadel SaaS Factory is an infrastructure-agnostic SaaS framework driven by **265 autonomous business agents** across 15 domains. It runs on any Linux host with SSH + Docker, has zero cloud vendor lock-in, and carries a $0/month software bill. See the full project file: `CLAUDE.md`.
+Citadel SaaS Factory is an infrastructure-agnostic SaaS framework built around **265 business agent definitions** across 15 domains. It runs on any Linux host with SSH + Docker, has zero cloud vendor lock-in, and carries a $0/month software bill. See the full project file: `CLAUDE.md`.
 
 ## How the wiki fits in
 

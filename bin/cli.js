@@ -10,7 +10,7 @@ const REPO_URL =
 
 const HELP = `
 Citadel SaaS Factory v${VERSION}
-Universal Full-Stack SaaS Production Framework — 265 Autonomous Business Agents
+Universal Full-Stack SaaS Production Framework — 265 Business Agent Definitions
 
 Usage:
   citadel-factory init [directory]    Scaffold a new project

@@ -15,7 +15,7 @@
 - Declarative, auditable, self-healing deployments via gitops/ overlays.
 
 ## ADR-005: Multi-Model Routing
-- 12 providers, 8 tiers. Agents reference tiers, not specific models.
+- 2 providers in the routing table (Anthropic, Ollama), 5 tiers; provider configs exist for 5. Agents reference tiers, not specific models.
 - Swap providers by changing one env var. See models/routing.yaml.
 
 ## ADR-006: Harness-First Architecture

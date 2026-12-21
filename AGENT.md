@@ -4,7 +4,7 @@
 
 ## Overview
 
-Citadel SaaS Factory — infrastructure-agnostic SaaS framework with 265 autonomous business agents across 15 domains. Zero vendor lock-in, zero software cost.
+Citadel SaaS Factory — infrastructure-agnostic SaaS framework with 265 business agent definitions across 15 domains. Zero cloud-vendor lock-in; the toolchain is open source (LLM API usage is billed by the provider).
 
 ## For AI Agents
 
